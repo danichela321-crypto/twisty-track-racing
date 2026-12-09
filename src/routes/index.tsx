@@ -32,10 +32,10 @@ function Index() {
     };
     const loop = () => {
       t++;
-      if (keys.ArrowUp || keys.w) speed = Math.min(14, speed + 0.08); else speed = Math.max(4, speed - 0.03);
-      if (keys.ArrowDown || keys.s) speed = Math.max(2, speed - 0.2);
-      if (keys.ArrowLeft || keys.a) x -= 5;
-      if (keys.ArrowRight || keys.d) x += 5;
+      if (keys["ArrowUp"] || keys["w"]) speed = Math.min(14, speed + 0.08); else speed = Math.max(4, speed - 0.03);
+      if (keys["ArrowDown"] || keys["s"]) speed = Math.max(2, speed - 0.2);
+      if (keys["ArrowLeft"] || keys["a"]) x -= 5;
+      if (keys["ArrowRight"] || keys["d"]) x += 5;
       dist += speed;
       const py = H - 120, wy = (sy: number) => dist + (H - sy);
       ctx.fillStyle = "#555"; ctx.fillRect(0, 0, W, H);
@@ -56,7 +56,7 @@ function Index() {
       if (Math.random() < 0.015 + dist / 2e6) rivals.push({ y: dist + H + 60, off: (Math.random() - 0.5) * (ROAD - 40), c: `hsl(${Math.random() * 360},80%,50%)` });
       let crash = false;
       for (let i = rivals.length - 1; i >= 0; i--) {
-        const r = rivals[i]; r.y += 3;
+        const r = rivals[i]!; r.y += 3;
         const sy = H - (r.y - dist); if (sy > H + 60) { rivals.splice(i, 1); continue; }
         const rx = center(r.y) + r.off; car(rx, sy, r.c);
         if (Math.abs(rx - x) < 28 && Math.abs(sy - py) < 46) crash = true;
